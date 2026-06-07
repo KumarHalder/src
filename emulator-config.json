@@ -1,0 +1,57 @@
+{
+  "UserConfig": {
+    "Namespaces": [
+      {
+        "Name": "sbemulatorns",
+        "Queues": [
+          {
+            "Name": "orders",
+            "Properties": {
+              "MaxDeliveryCount": 5,
+              "RequiresDuplicateDetection": true,
+              "DuplicateDetectionHistoryTimeWindow": "PT10M"
+            }
+          },
+          {
+            "Name": "fulfillment",
+            "Properties": { "MaxDeliveryCount": 5 }
+          },
+          {
+            "Name": "notifications",
+            "Properties": { "MaxDeliveryCount": 5 }
+          }
+        ],
+        "Topics": [
+          {
+            "Name": "payments",
+            "Properties": { "RequiresDuplicateDetection": false },
+            "Subscriptions": [
+              {
+                "Name": "payment-processor",
+                "Properties": { "MaxDeliveryCount": 5 },
+                "Rules": [
+                  { "Name": "All", "Properties": { "FilterType": "Sql", "SqlFilter": { "SqlExpression": "1=1" } } }
+                ]
+              },
+              {
+                "Name": "fraud-checker",
+                "Properties": { "MaxDeliveryCount": 5 },
+                "Rules": [
+                  { "Name": "HighValue", "Properties": { "FilterType": "Sql", "SqlFilter": { "SqlExpression": "Amount > 1000" } } }
+                ]
+              },
+              {
+                "Name": "analytics",
+                "Properties": { "MaxDeliveryCount": 5 },
+                "Rules": [
+                  { "Name": "All", "Properties": { "FilterType": "Sql", "SqlFilter": { "SqlExpression": "1=1" } } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Logging": { "Type": "File" }
+  }
+}

@@ -1,0 +1,28 @@
+name: servicebus-emulator
+
+services:
+  emulator:
+    container_name: sb-emulator
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    pull_policy: always
+    volumes:
+      - "./emulator-config.json:/ServiceBus_Emulator/ConfigFiles/Config.json"
+    ports:
+      - "5672:5672"
+    environment:
+      SQL_SERVER: sqledge
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+    depends_on:
+      - sqledge
+
+  sqledge:
+    container_name: sb-emulator-sql
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    networks:
+      default:
+        aliases:
+          - sqledge
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OrderSystem.Api/OrderSystem.Api.csproj" />
+    <Project Path="src/OrderSystem.Contracts/OrderSystem.Contracts.csproj" />
+    <Project Path="src/OrderSystem.DlqInspector/OrderSystem.DlqInspector.csproj" />
+    <Project Path="src/OrderSystem.FraudChecker/OrderSystem.FraudChecker.csproj" />
+    <Project Path="src/OrderSystem.Fulfillment/OrderSystem.Fulfillment.csproj" />
+    <Project Path="src/OrderSystem.Notifications/OrderSystem.Notifications.csproj" />
+    <Project Path="src/OrderSystem.PaymentProcessor/OrderSystem.PaymentProcessor.csproj" />
+    <Project Path="src/OrderSystem.Validator/OrderSystem.Validator.csproj" />
+  </Folder>
+</Solution>
